@@ -251,8 +251,10 @@ function VendorDashboard() {
   const updateStatus = useUpdatePOStatus();
   const [, setLocation] = useLocation();
 
-  const myPOs            = pos.filter(po => po.vendorId === "v1"); // Mukesh is from v1 TechSupplies
-  const actionRequired   = myPOs.filter(po => po.status === POStatus.SENT_TO_VENDOR);
+  // Vendor ONLY sees POs that have been sent to them (after internal approvals)
+  const VENDOR_VISIBLE_STATUSES = [POStatus.SENT_TO_VENDOR, POStatus.VENDOR_ACCEPTED, POStatus.VENDOR_REJECTED, POStatus.TWEAKED, POStatus.CLOSED, POStatus.CANCELLED];
+  const myPOs          = pos.filter(po => po.vendorId === "v1" && VENDOR_VISIBLE_STATUSES.includes(po.status as POStatus));
+  const actionRequired = myPOs.filter(po => po.status === POStatus.SENT_TO_VENDOR);
   const accepted         = myPOs.filter(po => po.status === POStatus.VENDOR_ACCEPTED || po.status === POStatus.APPROVED || po.status === POStatus.CLOSED);
   const rejected         = myPOs.filter(po => po.status === POStatus.VENDOR_REJECTED);
 

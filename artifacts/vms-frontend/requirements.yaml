@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For smooth page transitions and micro-interactions"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+  "date-fns": "For formatting dates nicely"
+  "@radix-ui/react-dialog": "For accessible modals"
+  "@radix-ui/react-tabs": "For accessible tabs in approval queue"
+  "@radix-ui/react-slot": "For component composition"
+
+images:
+  - path: "artifacts/vms-frontend/public/images/auth-bg.png"
+    description: "Abstract, elegant dark geometric gradient background with subtle blue and indigo hues, very minimal, suitable for an enterprise login screen."
+    aspect_ratio: "16:9"
+
+notes:
+  - Application uses entirely mock data simulated via TanStack Query.
+  - Role-based access control is simulated via RoleContext.
+  - Layout is strictly sidebar-only.

@@ -6,7 +6,7 @@ import { StatusBadge } from "../components/StatusBadge";
 import { Button } from "../components/ui/button";
 import { useRole } from "../contexts/RoleContext";
 import { POStatus, Role } from "../constants";
-import { Send, CheckCircle2, XCircle, Edit3, MessageSquare } from "lucide-react";
+import { Send, CheckCircle2, XCircle, Edit3, MessageSquare, ShoppingCart } from "lucide-react";
 import { cn } from "../utils/cn";
 
 export default function PODetail() {
